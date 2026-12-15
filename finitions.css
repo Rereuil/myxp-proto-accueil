@@ -150,8 +150,7 @@
   .phone .sb:not(.fxsb .sb){display:none!important}
 }
 
-/* Bouton Carte : sorti de la zone des cartes, à droite sous le titre d'accueil (14/12/2026) */
-.phone .flip.ext,.phone .rfab.home{top:118px;right:16px;bottom:auto;left:auto;transform:none}
+
 
 /* Profil : pas de glissement latéral de la page quand on fait défiler ou qu'on touche un carrousel (15/12/2026) */
 html,body,.phone{overscroll-behavior-x:none}
