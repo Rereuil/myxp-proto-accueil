@@ -1,6 +1,6 @@
 /* myXP · protos atelier 2 · moteur commun aux trois versions (window.PISTE = 'partie' | 'carte' | 'fusion') */
 (function(){
-const IMG='img/', AS='assets/';
+const IMG='img/', AS='../../prototype/assets/';
 const sp=n=>`${IMG}sport_${n}.jpg`, u=n=>`${IMG}${n}.jpg`;
 const bg=url=>`background-image:url('${url}')`;
 
@@ -543,7 +543,7 @@ function fXP(d,cls='',o={}){const st=fStat(d),s=o.s||1,spo=o.sport,sps=pSp(d),nm
  const tiles=spo?[[spo.niv||'·','niveau'],[spo.fr||'·','fréquence'],[spo.ex||'·','expérience']]:[[d.ab,'abonnés'],[sps.length,sps.length>1?'sports':'sport'],[(CL.filter(c=>sps.some(z=>z.club===c.id)).length)||'·','club']];
  const front=`<div class="xf fr">${xpSvg(st,0)}<div class="xcl" style="${xClip(0)}"><div class="xph" style="${bg(spo?sp(spo.k):u(d.i))}"></div>
   <img class="xlg" src="${IMG}tab_profile_active.svg" alt=""><b class="xtag xn lv"><small>LVL</small>${npart(d,'')}</b>
-  <div class="xnm"><b>${nm}</b><span>${spo?spo.n+' • ':''}${pSub(d).replace(/ · /g,' • ')}</span></div>
+  <div class="xnm"><b>${d.n}</b><span>${spo?spo.n+' • ':''}${pSub(d).replace(/ · /g,' • ')}</span></div>
   <div class="xtl">${tiles.map(([v,l])=>`<div><b class="${String(v).length>5?'lg':''}">${v}</b><small>${l}</small></div>`).join('')}</div></div></div>`;
  const backIn=spo?`<div class="xbk"><div class="xcar">${(spo.car||[]).map(([l,v])=>`<div><small>${l}</small><b>${v}</b></div>`).join('')}<div><small>Objectif</small><b>${spo.ob||''}</b></div></div><div class="xeq">${(spo.eq||[]).map(([l,v])=>`<div><small>${l}</small><b>${v}</b></div>`).join('')}</div></div>`
   :`<div class="xbk sp">${sps.slice(0,4).map(z=>`<div><i style="${bg(sp(z.k))}"></i><b>${z.n}</b><small>${z.niv||''}</small></div>`).join('')}</div>`;

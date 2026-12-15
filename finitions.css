@@ -156,3 +156,13 @@
 html,body,.phone{overscroll-behavior-x:none}
 .phone .view.pf{overscroll-behavior-x:none;overflow-x:hidden;touch-action:pan-y pinch-zoom}
 .phone .view.pf :is(.sphs,.rtots,.nztot,.xcar,.pgal){touch-action:pan-x pan-y}
+
+/* XP Card de face, comme dans le Figma (15/12/2026) : photo, logo, LVL, nom sur une ligne, ville soulignée. Les stats passent au dos. */
+.xpz .fr .xtl{display:none}
+.xpz .fr .xnm{bottom:22px}
+.xpz .fr .xnm b{white-space:nowrap;font-size:28px;overflow:hidden;text-overflow:ellipsis}
+.xpz .fr .xnm span{text-decoration:underline;text-underline-offset:3px;font-size:11px}
+.xpz .fr .xtag.lv{font-size:24px}
+
+/* Messagerie : la liste commence sous le titre, jamais coupée par la barre du haut ; fond blanc comme le Figma (15/12/2026) */
+.phone:not(#_):not(#_):not(#_):not(#_) .view.msg .hml{margin-top:50px!important;top:0!important;position:relative!important;padding-top:20px!important;background:#fff!important}
