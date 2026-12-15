@@ -1,0 +1,132 @@
+/* ===== Finitions du 12/12 : une seule règle de rayons, d'ombres et de boutons.
+   Rayons : feuille 32 · carte 24 · média et champ 16 · bouton et pastille 999.
+   Ombres : noires, deux niveaux (carte posée sur le crème, élément flottant).
+   Boutons : principal brique, secondaire encre, tertiaire contour. 48 page · 40 carte · 36 pastille. ===== */
+.phone{--r-sheet:32px;--r-card:24px;--r-in:16px;--sh-card:0 1px 2px rgba(20,12,10,.06),0 14px 28px -18px rgba(20,12,10,.34);--sh-float:0 14px 30px -12px rgba(0,0,0,.45);--brique:linear-gradient(180deg,#8A0B0B,#640202);--encre:#140C0A;--creme:#FAF0E5;--trait:rgba(20,12,10,.2)}
+
+/* rayons */
+.phone:not(#_):not(#_):not(#_):not(#_) :is(.edb,.hml,.hsb,.fbody,.rcity-b,.rsoc-body){border-top-left-radius:var(--r-sheet)!important;border-top-right-radius:var(--r-sheet)!important}
+.phone:not(#_):not(#_):not(#_):not(#_) :is(.nclb,.ndi,.ndq,.p2c,.rev,.rfc,.rj,.rpl,.s2pc,.nclp,.nduo,.kend,.nfbox,.fcard,.frow,.hpr,.edr,.edt,.edl,.rrow,.pclub,.rsph,.ms){border-radius:var(--r-card)!important}
+.phone:not(#_):not(#_):not(#_):not(#_) :is(.rgal>*,.edgal>*,.p2cm,.rcmap,.rclubs,.edph.w,.rtot,.fbento>div){border-radius:var(--r-in)!important}
+.phone:not(#_):not(#_):not(#_):not(#_) .edf :is(input,textarea){border-radius:var(--r-in)!important}
+
+/* ombres des cartes sur fond clair */
+.phone:not(#_):not(#_):not(#_):not(#_) :is(.view.fme,.view.spv,.view.ed,.view.hs,.view.msg,.view.rsoc,.view.fxn) :is(.edr,.edt,.edl,.hpr,.rrow:not(:last-child:not(.one)),.pclub,.rfc,.rj:not(.ev),.fcard,.frow,.nfbox,.p2c,.s2pc,.hmr){box-shadow:var(--sh-card)!important}
+
+/* boutons */
+.phone:not(#_):not(#_):not(#_):not(#_) :is(.fbt,.fbt.w,.kbtn.acc,.edok,.s2fol,.rbtn.wide:not(.ghost),.nzdock button.p,.foot .btn,.fzok){background:var(--brique)!important;color:var(--creme)!important;border:0!important;box-shadow:none!important}
+.phone:not(#_):not(#_):not(#_):not(#_) .fbt.o{background:var(--encre)!important;color:var(--creme)!important}
+.phone:not(#_):not(#_):not(#_):not(#_) :is(.edadd,.msadd button,.rbtn.ghost){background:transparent!important;color:var(--encre)!important;border:1.5px solid var(--trait)!important;box-shadow:none!important;border-radius:999px!important;height:48px!important;min-height:48px!important;font:600 14px/1 Roboto,sans-serif!important}
+.phone:not(#_):not(#_):not(#_):not(#_) .msadd button svg{stroke:currentColor}
+.phone:not(#_):not(#_):not(#_):not(#_) .edadd.o{color:#700202!important}
+.phone:not(#_):not(#_):not(#_):not(#_) .edfol.on{background:transparent!important;color:var(--encre)!important;border:1.5px solid var(--trait)!important}
+.phone:not(#_):not(#_):not(#_):not(#_) :is(.fbt,.rbtn.wide,.agadd,.nzdock button){height:48px!important;min-height:48px!important;font-size:14px!important}
+.phone:not(#_):not(#_):not(#_):not(#_) :is(.kbtn,.rbtn.sm,.ngo.s,.s2go,.s2fol,.nlink,.edok,.edfol){height:40px!important;min-height:40px!important;font:600 13.5px/1 Roboto,sans-serif!important;box-shadow:none!important}
+.phone:not(#_):not(#_):not(#_):not(#_) :is(.edch button,.rsch button,.fzc:not(.ph) button){height:36px!important;border-radius:999px!important;box-shadow:none!important}
+.phone:not(#_):not(#_):not(#_):not(#_) button{transition:transform .2s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.phone:not(#_):not(#_):not(#_):not(#_) :is(.fbt,.kbtn,.rbtn,.agadd,.edadd,.nzdock button,.msadd button,.hpr,.edl,.rrow,.pclub,.hmr,.fzok):active{transform:scale(.97)}
+.phone:not(#_):not(#_):not(#_):not(#_) .nzdock button.p{box-shadow:var(--sh-float)!important}
+
+/* titres de section et liens : les mêmes partout */
+.phone:not(#_):not(#_):not(#_):not(#_) .view :is(.fsec h3,.spv h2),.phone:not(#_):not(#_):not(#_):not(#_) .view.spv h2{font:600 19px/1.15 'Clash Display',sans-serif!important;text-transform:uppercase;letter-spacing:0}
+.phone:not(#_):not(#_):not(#_):not(#_) .view.spv h2 button,.phone:not(#_):not(#_):not(#_):not(#_) .view .pmod{font:600 13px/1 Roboto,sans-serif!important;text-transform:none;color:#700202!important}
+
+/* barre du haut pleine au défilement : plus de titre qui passe à travers */
+.phone:not(#_):not(#_):not(#_):not(#_) .view.scd:not(.spv)>.fxbar::before{background:linear-gradient(180deg,#0B0909 0,rgba(11,9,9,.97) 80%,rgba(11,9,9,0))!important}
+
+/* Social : même crème que le reste, plus de gris froid */
+.phone:not(#_):not(#_):not(#_):not(#_) .rsoc-body{background:var(--creme)!important}
+.phone:not(#_):not(#_):not(#_):not(#_) .rsoc-body :is(.s2pc,.p2cm){background:#fff!important}
+.phone:not(#_):not(#_):not(#_):not(#_) .p2c.txt:not([style*="brique"]):not(.ev):not(.br){--t:var(--encre)}
+
+/* Messagerie : des cartes, comme les autres listes */
+.phone:not(#_):not(#_):not(#_):not(#_) .hml{padding:16px 16px 160px!important;display:flex;flex-direction:column;gap:8px}
+.phone:not(#_):not(#_):not(#_):not(#_) .hml .hmr{flex:0 0 auto;width:100%!important;margin:0!important;padding:14px 16px!important;background:#fff!important;border:0!important;border-radius:var(--r-card)!important}
+
+/* feuilles de saisie */
+.phone:not(#_):not(#_):not(#_):not(#_) .rsheet.fz{max-height:86%;display:flex;flex-direction:column}
+.phone:not(#_):not(#_):not(#_):not(#_) .fzb{overflow:auto;padding:0 20px;display:flex;flex-direction:column;gap:14px;text-align:left}
+.phone:not(#_):not(#_):not(#_):not(#_) .fzb .edf{margin:0}
+.phone:not(#_):not(#_):not(#_):not(#_) .fzb :is(input,textarea){width:100%;box-sizing:border-box;border:1px solid rgba(20,12,10,.12);background:#fff;color:var(--encre);padding:14px 16px;font:500 16px/1.3 Roboto,sans-serif;resize:none}
+.phone:not(#_):not(#_):not(#_):not(#_) .fzc{display:flex;flex-wrap:wrap;gap:6px}
+.phone:not(#_):not(#_):not(#_):not(#_) .fzc button{padding:0 14px;border:0;background:#fff;color:var(--encre);font:600 13.5px/1 Roboto,sans-serif}
+.phone:not(#_):not(#_):not(#_):not(#_) .fzc button.on{background:var(--encre);color:var(--creme)}
+.phone:not(#_):not(#_):not(#_):not(#_) .fzc.ph{display:grid;grid-template-columns:repeat(3,1fr)}
+.phone:not(#_):not(#_):not(#_):not(#_) .fzc.ph button{height:auto!important;aspect-ratio:1;padding:0;border-radius:var(--r-in)!important;background-size:cover;background-position:center}
+.phone:not(#_):not(#_):not(#_):not(#_) .fzc.ph button.on{box-shadow:inset 0 0 0 3px var(--creme),0 0 0 3px #700202!important}
+.phone:not(#_):not(#_):not(#_):not(#_) .fzp{margin:0;font:400 15px/1.5 Roboto,sans-serif;color:rgba(20,12,10,.72)}
+.phone:not(#_):not(#_):not(#_):not(#_) .fzok{flex:0 0 auto;height:48px;margin:18px 20px 24px;border-radius:999px;font:600 14px/1 Roboto,sans-serif}
+.phone:not(#_):not(#_):not(#_):not(#_) .edr .edrg{flex:0 0 56px;font:600 17px/1 'Clash Display',sans-serif;font-style:normal;color:#700202}
+
+/* deux boutons côte à côte : brique + encre pleine */
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .fbt.o{background:var(--encre)!important;color:var(--creme)!important}
+/* accueil et Social défilés : le bandeau se détache du contenu */
+.phone:not(#_):not(#_):not(#_):not(#_) .view.lt.scd .wbar::before{background:linear-gradient(180deg,#0B0909 0,rgba(11,9,9,.97) 76%,rgba(11,9,9,0))!important}
+.phone:not(#_):not(#_):not(#_):not(#_) .view.scd .fxdock~.fxbar::before,.phone:not(#_):not(#_):not(#_):not(#_) .view.fxn.scd .fxbar::before{background:linear-gradient(180deg,#0B0909 0,rgba(11,9,9,.97) 80%,rgba(11,9,9,0))!important}
+/* matériel sans photo : une vignette sable, pas un trou blanc */
+.phone:not(#_):not(#_):not(#_):not(#_) .edr>i[style=""]{background:var(--creme) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23700202' stroke-width='1.6'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E") center/22px no-repeat}
+
+/* ===== Retour au blanc (12/12 soir) : pages claires en blanc, haut blanc dès qu'on n'est plus sur une photo ou du noir ===== */
+.phone{--page:#fff;--gris:#F4F3F1}
+.phone:not(#_):not(#_):not(#_):not(#_) :is(.edb,.hml,.hsb,.fbody,.rcity-b,.rsoc-body,.rsheet),.phone:not(#_):not(#_):not(#_):not(#_) .view.spv,.phone:not(#_):not(#_):not(#_):not(#_) .view :is(.pfb,.nf)::before{background:var(--page)!important}
+.phone:not(#_):not(#_):not(#_):not(#_) .view .fxdock::before{background:linear-gradient(180deg,rgba(255,255,255,0),#fff 55%)!important}
+.phone:not(#_):not(#_):not(#_):not(#_) :is(.rfc,.ndq,.rpl,.kbtn.w,.rbtn.sm[class]:not(.ghost):not(.isf)){background-color:#fff}
+.phone:not(#_):not(#_):not(#_):not(#_) :is(.rfc,.ndq,.rpl){background:#fff!important}
+.phone:not(#_):not(#_):not(#_):not(#_) .rfc-ph::after{background:linear-gradient(180deg,rgba(255,255,255,0) 55%,#fff)!important}
+.phone:not(#_):not(#_):not(#_):not(#_) :is(.nlink,.s2go,.edi,.nfic,.edch button:not(.on),.fzc button:not(.on),.rsch button:not(.on)){background-color:var(--gris)!important}
+.phone:not(#_):not(#_):not(#_):not(#_) :is(.edr,.edt,.edl,.hpr,.rrow:not(.ev),.pclub,.rj:not(.ev),.fcard,.frow,.nfbox,.p2c:not(.txt):not(.ev),.s2pc,.hml .hmr,.msrow){border:1px solid rgba(20,12,10,.06)!important;box-shadow:var(--sh-card)!important}
+
+/* haut de page clair : barre blanche */
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .view.lite .fxbar::before{background:#fff!important;height:104px;box-shadow:0 12px 24px -18px rgba(20,12,10,.4)}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .view.lite :is(.sb,.sb *,.fxt,.edh b,.hsh b,.hmh h1,.rsoc-h h1){color:#140C0A!important}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .view.lite :is(.fxbar>button,.edbk,.hsbk,.hmh button,.rsoc-h button){background:var(--gris)!important;color:#140C0A!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .view.lite :is(.fxbar>button,.rsoc-h button) svg{stroke:#140C0A}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .view.lite :is(.fxbar>button span){color:#140C0A!important}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .view:is(.ed,.hm,.hs),.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .view:is(.ed,.hm,.hs) .edbar{background:#fff!important;color:#140C0A}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .view:is(.ed,.hm,.hs) :is(.edb,.hml,.hsb){border-radius:0!important}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .view:is(.ed,.hm,.hs) :is(.edbar,.hsh,.hmh){box-shadow:0 12px 24px -20px rgba(20,12,10,.4);position:sticky;top:0;z-index:30}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .view.hs.chat p:not(.me){background:var(--gris)!important;color:#140C0A!important}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .view.hs .chf{background:#fff!important}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .view.hs .chf input{background:var(--gris)!important;color:#140C0A!important}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .view.hs :is(.hsb h3,.hnr,.hnr b){color:#140C0A}
+
+
+/* les autres bandeaux (Social, fiche, ville) passent aussi en blanc */
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .view.lite .fxsb::before,.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .view.lite .rcity-bar::before,.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .rstick.on::before{background:#fff!important;height:104px!important;box-shadow:0 12px 24px -18px rgba(20,12,10,.4)}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .rstick :is(b,h1,h2,strong,.sb,.sb *){color:#140C0A!important}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .rstick button{background:var(--gris)!important;color:#140C0A!important;box-shadow:none!important}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .view.lite .rs-back{background:var(--gris)!important;color:#140C0A!important}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) :is(.edbk,.hsbk,.hmh button,.view.lite .rs-back) svg{stroke:#140C0A!important}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .view.lite :is(.fxsb,.rcity-bar,.fxbar)::before,.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .rstick.on::before{-webkit-mask-image:none!important;mask-image:none!important}
+/* tuiles claires de la mosaïque : gris doux pour se détacher du blanc */
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .ms.w:not(.pr){background:var(--gris)!important}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .ms.pr{background-color:var(--gris)!important}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .view:is(.hm,.hs):not(.chat)>.sb{position:sticky!important;top:0;background:#fff;z-index:31;flex:0 0 auto}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .view:is(.hm,.hs):not(.chat)>:is(.hsh,.hmh){top:50px}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .view:is(.hm,.hs):not(.chat)>:is(.hsh,.hmh){background:#fff!important;flex:0 0 auto}
+
+/* ===== 13/12 : relecture de toutes les remarques ===== */
+/* un seul tag : sous « Events officiels », seul le sport */
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .view .rev .gtags .gtag+.gtag{display:none!important}
+/* les tags sur photo, identiques partout et quel que soit le fond */
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .view :is(.gtag,.p2tag){background:rgba(11,9,9,.66)!important;border:0!important;color:#fff!important;height:28px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;font:600 11px/1 Roboto,sans-serif!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+/* pas de texte courant en rouge : liens, sports, heure, « Libre », « propose » à l'encre */
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .view:is(.fme,.spv,.fx) :is(button.pmod,.nfh button,h2 button),.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .view .fsec button,.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .view.spv h2 button{color:#140C0A!important;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(20,12,10,.3)}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .view .rj span:not(.who):not([class*="sc"]),.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .view .hmr em{color:rgba(20,12,10,.55)!important}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .view .fzr b,.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .view .rmc :is(.rmo,.rmo b,.rmh,.rmh b){color:#140C0A!important}
+/* moins gras partout */
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) :is(b,strong,em,small,h1,h2,h3,.p2sc,.rsph span,.fsport,.fbigd span,.rcmap span,.edph span){font-weight:600!important}
+/* carte : fiche du lieu en blanc */
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .rmc{background:#fff!important}
+/* le flou derrière les barres du bas : la page passe dessous, sans coupe droite */
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .view .nzdock::before,.phone:not(#_):not(#_):not(#_):not(#_):not(#_) .view .fxdock::before{content:"";position:absolute;left:-40px;right:-40px;top:-34px;bottom:-40px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.72) 55%,rgba(255,255,255,.9))!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(180deg,transparent,#000 45%);mask-image:linear-gradient(180deg,transparent,#000 45%)}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .rsch button.add{background:var(--brique)!important;color:#fff!important}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .rsch button.add svg{stroke:#fff}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_) :is(.rfc-b p,.rlogo,.rj span){font-weight:600!important}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .rsch button.add svg{width:18px!important;height:18px!important;stroke:#fff!important;stroke-width:2.2;fill:none;opacity:1;display:block}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .rsch button.add{display:grid;place-items:center;padding:0;width:36px;flex:0 0 36px}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .rsch button.add svg{display:block!important}
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .rsch button.add svg path{stroke:#fff!important}
+
+/* 13/12 : sous-titre de la carte event illisible sur brique */
+.phone:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .view .rj.ev span{color:rgba(250,240,229,.78)!important}
