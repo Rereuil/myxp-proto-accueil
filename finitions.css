@@ -130,3 +130,22 @@
 
 /* 13/12 : sous-titre de la carte event illisible sur brique */
 .phone:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .view .rj.ev span{color:rgba(250,240,229,.78)!important}
+
+/* Fiche sport : tuiles Fréquence / Niveau / Objectif alignées sur la marge de 20 px, même taille de valeur, valeurs sur deux lignes au même niveau (14/12/2026) */
+.phone .view.spv .nztot,.phone .view.spv .nzcar{gap:6px!important;padding:8px 12px 16px!important;border-radius:0 0 24px 24px}
+.phone:not(#_):not(#_):not(#_) .view.spv .nztot>*{padding:14px 2px!important}
+.phone:not(#_):not(#_):not(#_) .view.spv .nztot b,.phone:not(#_):not(#_):not(#_) .view.spv .nztot b.n,.phone:not(#_):not(#_):not(#_) .view.spv .nztot b.l{font-size:16px!important;line-height:1.15!important;min-height:2.3em;white-space:normal!important}
+.phone:not(#_):not(#_):not(#_) .view.spv .nztot small{margin-top:6px}
+.phone:not(#_):not(#_):not(#_) .view.spv .nztot b{font-size:11px!important;overflow-wrap:normal;hyphens:none;letter-spacing:0;padding:0!important;width:100%}
+.phone:not(#_):not(#_):not(#_) .view.spv .nztot{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+.phone:not(#_):not(#_):not(#_):not(#_) .view.spv .nztot>*{padding:14px 2px!important}
+.phone:not(#_):not(#_):not(#_):not(#_) .view.spv .nztot b{padding:0!important;width:100%!important}
+.phone:not(#_):not(#_):not(#_):not(#_) .view.spv .nztot b{letter-spacing:-.03em!important}
+
+/* Téléphone réel (ajout à l'écran d'accueil ou écran étroit) : l'app remplit l'écran, la vraie barre de statut remplace la fausse (14/12/2026) */
+@media (max-width:500px),(display-mode:standalone){
+  html,body{height:100%;margin:0;background:#000;overflow:hidden}
+  .phone{position:fixed!important;inset:0;width:100%!important;height:100%!important;height:100dvh!important;max-width:none!important;border-radius:0!important;box-shadow:none!important;border:0!important;overflow:hidden}
+  .phone .notch{display:none!important}
+  .phone .sb:not(.fxsb .sb){display:none!important}
+}
