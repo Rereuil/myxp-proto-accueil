@@ -166,3 +166,8 @@ html,body,.phone{overscroll-behavior-x:none}
 
 /* Messagerie : la liste commence sous le titre, jamais coupée par la barre du haut ; fond blanc comme le Figma (15/12/2026) */
 .phone:not(#_):not(#_):not(#_):not(#_) .view.msg .hml{margin-top:50px!important;top:0!important;position:relative!important;padding-top:20px!important;background:#fff!important}
+
+/* Event officiel : petite icône calendrier en haut à droite de la photo, plus de pastille texte (15/12/2026) */
+.rev-ph,.rfc-ph,.ndi{position:relative}
+.gev{position:absolute;right:12px;top:12px;z-index:3;width:30px;height:30px;border-radius:50%;background:rgba(18,18,20,.92);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.gev svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}

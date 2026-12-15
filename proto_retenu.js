@@ -1739,7 +1739,7 @@ const ILIST='<svg viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4
 const dayLong=x=>x.when==='now'?'Aujourd’hui':x.jour.replace(' déc.','').replace('Sam.','Samedi').replace('Dim.','Dimanche');
 
 /* Cartes partie et event : même structure (tags glass sur la photo, date avec le lieu) */
-function cTags(sport,off){return `<span class="gtags"><span class="gtag">${sport}</span>${off?'<span class="gtag"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Event officiel</span>':''}</span>`}
+function cTags(sport,off){return `<span class="gtags"><span class="gtag">${sport}</span></span>${off?'<span class="gev" aria-label="Event officiel"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>':''}`}
 function cMeta(o){return `<div class="cmeta"><span>${I.cal}<em>${o.when==='now'?'Aujourd’hui':o.jour} · ${o.h}</em></span><span>${I.pin}<em>${o.lieu} · ${o.ville}</em></span></div>`}
 
 /* ---------- Explore ---------- */
